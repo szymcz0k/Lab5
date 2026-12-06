@@ -2,13 +2,13 @@ using System;
 
 namespace Lab5
 {
-    public class Robot
+    public abstract class Robot
     {
         public string Nazwa { get; }
         public int Energia { get; private set; }
         public int LiczbaAkcji { get; private set; }
 
-        public Robot(string nazwa, int energiaPoczatkowa)
+        protected Robot(string nazwa, int energiaPoczatkowa)
         {
             if (nazwa == null || nazwa.Trim().Length < 2)
             {
@@ -55,17 +55,7 @@ namespace Lab5
             return true;
         }
 
-        public virtual void WykonajAkcje()
-        {
-            if (SprobujWykonacAkcje(10))
-            {
-                Console.WriteLine(Nazwa + ": kontrola terenu wykonana.");
-            }
-            else
-            {
-                Console.WriteLine(Nazwa + ": za malo energii.");
-            }
-        }
+        public abstract void WykonajAkcje();
 
         public virtual void WyswietlStan()
         {

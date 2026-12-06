@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Lab5
 {
@@ -16,7 +17,7 @@ namespace Lab5
             }
         }
 
-        public static void WyswietlZespol(Robot[] zespol)
+        public static void WyswietlZespol(List<Robot> zespol)
         {
             foreach (Robot robot in zespol)
             {
@@ -24,7 +25,7 @@ namespace Lab5
             }
         }
 
-        public static void UruchomRunde(Robot[] zespol, int numer)
+        public static void UruchomRunde(List<Robot> zespol, int numer)
         {
             Console.WriteLine("--- Runda " + numer + " ---");
             foreach (Robot robot in zespol)
@@ -39,7 +40,7 @@ namespace Lab5
 
             try
             {
-                Robot r = new Robot(null, 50);
+                RobotPatrolowy r = new RobotPatrolowy(null, 50);
                 Sprawdz("nazwa null", false);
             }
             catch (ArgumentException)
@@ -49,7 +50,7 @@ namespace Lab5
 
             try
             {
-                Robot r = new Robot(" A ", 50);
+                RobotPatrolowy r = new RobotPatrolowy(" A ", 50);
                 Sprawdz("nazwa 1 znak", false);
             }
             catch (ArgumentException)
@@ -59,7 +60,7 @@ namespace Lab5
 
             try
             {
-                Robot r = new Robot("Test", -1);
+                RobotPatrolowy r = new RobotPatrolowy("Test", -1);
                 Sprawdz("energia -1", false);
             }
             catch (ArgumentOutOfRangeException)
@@ -69,7 +70,7 @@ namespace Lab5
 
             try
             {
-                Robot r = new Robot("Test", 101);
+                RobotPatrolowy r = new RobotPatrolowy("Test", 101);
                 Sprawdz("energia 101", false);
             }
             catch (ArgumentOutOfRangeException)
@@ -77,7 +78,7 @@ namespace Lab5
                 Sprawdz("energia 101", true);
             }
 
-            Robot test = new Robot("Test", 50);
+            RobotPatrolowy test = new RobotPatrolowy("Test", 50);
             try
             {
                 test.Doladuj(0);
@@ -143,14 +144,14 @@ namespace Lab5
             g2.WykonajAkcje();
             Sprawdz("jest energia, za malo wody - energia nie ubywa", g2.Energia == 50 && g2.LiczbaAkcji == 0);
 
-            Robot r = new Robot("Dokladny", 10);
+            RobotPatrolowy r = new RobotPatrolowy("Dokladny", 10);
             r.WykonajAkcje();
             Sprawdz("energia rowna kosztowi - akcja wykonana", r.Energia == 0 && r.LiczbaAkcji == 1);
 
             r.WykonajAkcje();
             Sprawdz("nieudana akcja nie zwieksza licznika", r.LiczbaAkcji == 1);
 
-            Robot l = new Robot("Ladowany", 90);
+            RobotPatrolowy l = new RobotPatrolowy("Ladowany", 90);
             l.Doladuj(20);
             Sprawdz("doladowanie nie przekracza 100", l.Energia == 100);
 

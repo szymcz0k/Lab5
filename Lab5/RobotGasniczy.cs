@@ -2,7 +2,7 @@ using System;
 
 namespace Lab5
 {
-    public class RobotGasniczy : Robot
+    public class RobotGasniczy : Robot, IUzupelnialnyWoda
     {
         public int ZapasWody { get; private set; }
 
@@ -33,6 +33,15 @@ namespace Lab5
             {
                 Console.WriteLine(Nazwa + ": za malo energii.");
             }
+        }
+
+        public void UzupelnijWode(int litry)
+        {
+            if (litry < 1 || litry > 20)
+            {
+                throw new ArgumentOutOfRangeException("litry", "Mozna dolac od 1 do 20 litrow.");
+            }
+            ZapasWody = ZapasWody + litry;
         }
 
         public override void WyswietlStan()
